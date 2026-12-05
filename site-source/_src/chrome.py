@@ -135,6 +135,7 @@ def header(route='/'):
 <a class="hdr-logo" href="/"{home}>{LOGO_SVG}<span>LANDING</span></a>
 <nav class="hdr-nav" aria-label="Main">
 {''.join(items)}
+<a class="hdr-link" href="https://shop.landingcoin.fun/" style="position:relative;color:var(--accent);white-space:nowrap">Store</a>
 <a class="hdr-cta" href="/buy/">Buy token</a>
 </nav>
 <button type="button" class="hdr-burger" data-drawer-toggle aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
@@ -167,6 +168,7 @@ def drawer(route='/'):
     return f'''<div class="drawer" id="drawer">
 {''.join(groups)}
 <div class="drawer-group"><h2>Elsewhere</h2>{socials}</div>
+<div class="drawer-group"><h2>Merchandise</h2><a href="https://shop.landingcoin.fun/" style="--i:{i + len(SOCIAL)}">Store</a></div>
 <a class="drawer-cta" href="/buy/">Buy token</a>
 </div>'''
 
