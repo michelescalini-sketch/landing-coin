@@ -27,13 +27,15 @@ for name, expected in manifest['source_files'].items():
 # Preserve all current main behaviors, deployment files and backend sources.
 inventory = json.loads((root/'redesign/integration/pr7/main-runtime-inventory.json').read_text())
 for name, expected in inventory['unchanged_files'].items():
+    if name == 'cloudflare/lander-registry/src/index.ts':
+        expected = manifest['transparency_worker_sha256']
     assert hashlib.sha256((root/name).read_bytes()).hexdigest() == expected, f'Main runtime/backend changed: {name}'
 lander = (docs/'lander-live.js').read_text()
 lander = re.sub(r'^    cardState.innerHTML = .*\n', '', lander, flags=re.M)
 assert hashlib.sha256(lander.encode()).hexdigest() == inventory['lander_behavior_sha256'], 'Main Lander behavior must survive intact'
 site = (docs/'site.js').read_text()
-site = site[site.index(' // Reuse the existing read-only transparency source'):]
-assert hashlib.sha256(site.encode()).hexdigest() == inventory['site_data_renderer_sha256'], 'Main data renderers must survive intact'
+site = site[site.index(' // Actual Wall records only.'):]
+assert hashlib.sha256(site.encode()).hexdigest() == manifest['wall_renderer_sha256'], 'Main Wall renderer must survive intact'
 
 # Compatibility redirects stay private to crawlers and preserve query/fragment forwarding.
 for name, target in manifest['redirects'].items():

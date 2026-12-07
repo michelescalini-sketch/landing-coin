@@ -40,7 +40,14 @@ async function boot(path,reduced=false,failure=false){
  function tick(dt=16){now+=dt;const next=[...frames.values()];frames.clear();next.forEach(fn=>fn(now));}
  tick();assert.equal(mm('(prefers-reduced-motion: reduce)').matches,reduced);
  if(isHome){assert(doc.querySelector('#main'));assert(doc.querySelector('.scn.mt'));assert(!doc.querySelector('.motion-toggle'));assert(doc.all().some(el=>el.tagName==='script'&&el.attrs.src==='/site.js'));}
- if(path==='transparency.html'&&!failure){assert(doc.querySelector('#coverage-note').textContent.includes('PARTIAL OWNER COVERAGE'));assert.equal(doc.querySelector('[data-reading="independent"]').textContent,String(transparency.holders.independentHolders));assert.equal(doc.querySelector('[data-reading="price"]').textContent,'Unavailable');assert(doc.querySelector('#market-state').textContent.includes('did not return current market data'));}
+ if(path==='transparency.html'){
+  const market=doc.querySelector('#market');
+  const poolLink=market.querySelector('#orca-pool-link');
+  assert.equal(poolLink.href,'https://www.orca.so/pools/GyCQYByuUEMEWErDX6xFSpKC3stsfXJRDsFy4fQb1prq');
+  assert.equal(market.querySelector('iframe'),null);
+  assert.equal(market.querySelector('[data-reading]'),null);
+  if(!failure){assert(doc.querySelector('#coverage-note').textContent.includes('PARTIAL OWNER COVERAGE'));assert.equal(doc.querySelector('[data-reading="independent"]').textContent,String(transparency.holders.independentHolders));}
+ }
 
  if(failure&&path==='transparency.html'){assert.equal(doc.querySelector('#snapshot-status').textContent,'EXISTING SOURCE UNAVAILABLE');assert.equal(doc.querySelector('[data-reading="independent"]').textContent,'Unavailable');assert.equal(doc.querySelector('#refresh-transparency').disabled,false);assert(doc.querySelector('#coverage-note').textContent.includes('No current counts are inferred'));}
  const menu=doc.querySelector('.hdr-burger');assert(doc.querySelector('#drawer'));menu.click();assert(doc.documentElement.hasAttribute('data-drawer-open'));assert.equal(menu.getAttribute('aria-expanded'),'true');menu.click();assert(!doc.documentElement.hasAttribute('data-drawer-open'));assert.equal(menu.getAttribute('aria-expanded'),'false');
@@ -48,4 +55,4 @@ async function boot(path,reduced=false,failure=false){
  assert(!doc.querySelector('.motion-toggle'));tick();assert.equal(mm('(prefers-reduced-motion: reduce)').matches,reduced);
  return path+(reduced?' / reduced motion':' / motion')+(failure?' / failed read-only API':'');
 }
-(async()=>{for(const path of ['index.html',...JSON.parse(fs.readFileSync(root+'/docs/page-manifest.json','utf8')).filter(p=>p.path!=='/').map(p=>p.path.slice(1)+(p.path.endsWith('/')?'index.html':'')),'404.html'])for(const reduced of [false,true])console.log('PASS:',await boot(path,reduced));for(const file of ['index.html','transparency.html'])for(const reduced of [false,true])console.log('PASS:',await boot(file,reduced,true));console.log('PASS: all retained page startup, drawer toggle and Escape focus return; system reduced motion; partial owner coverage and unavailable market fields; redesigned homepage startup. DOM simulation, no CSS/browser rendering asserted.');})().catch(e=>{console.error(e);process.exit(1)});
+(async()=>{for(const path of ['index.html',...JSON.parse(fs.readFileSync(root+'/docs/page-manifest.json','utf8')).filter(p=>p.path!=='/').map(p=>p.path.slice(1)+(p.path.endsWith('/')?'index.html':'')),'404.html'])for(const reduced of [false,true])console.log('PASS:',await boot(path,reduced));for(const file of ['index.html','transparency.html'])for(const reduced of [false,true])console.log('PASS:',await boot(file,reduced,true));console.log('PASS: all retained page startup, drawer toggle and Escape focus return; system reduced motion; partial owner coverage; exact Orca pool link online and offline; redesigned homepage startup. DOM simulation, no CSS/browser rendering asserted.');})().catch(e=>{console.error(e);process.exit(1)});

@@ -46,13 +46,7 @@
     }else{['positive','independent','project','pool','founder','other'].forEach(k=>reading(k,null));text('coverage-note','Owner readings unavailable in this source response. No counts are inferred.');}
     const l=data.liquidity||{};
     for(const [key,field,ticker]of [['landingVault','landingVaultBalance','LANDING'],['solVault','solVaultBalance','SOL']]){const v=l[field];const amount=v&&v.amountRaw!==undefined&&Number.isInteger(Number(v.decimals))?num(Number(v.amountRaw)/10**Number(v.decimals),6):null;reading(key,amount===null?null:amount+' '+ticker);}
-    const m=data.market;
-    if(m&&typeof m==='object'){
-     const usd=(n,d)=>{const v=num(n,d);return v===null?null:'$'+v;};reading('price',usd(m.priceUsd,8));reading('liquidity',usd(m.liquidityUsd,2));reading('volume',usd(m.volume24hUsd,2));reading('buys',num(m.buys24h));reading('sells',num(m.sells24h));
-     const both=m.buys24h!==null&&m.buys24h!==undefined&&m.sells24h!==null&&m.sells24h!==undefined;reading('transactions',both?num(Number(m.buys24h)+Number(m.sells24h)):null);
-     text('market-source','SOURCE / '+String(m.source||'existing third-party provider'));text('market-state','Market readings are from the source snapshot above. They can lag or differ from execution quotes.');
-    }else{['price','liquidity','volume','transactions','buys','sells'].forEach(k=>reading(k,null));text('market-source','MARKET DATA / UNAVAILABLE');text('market-state','The existing backend did not return current market data. Token facts and available on-chain readings remain separate.');}
-   }catch(error){text('snapshot-status',lastSuccess?'REFRESH FAILED / KEEPING LAST SNAPSHOT':'EXISTING SOURCE UNAVAILABLE');if(!lastSuccess){['positive','independent','project','pool','founder','other','landingVault','solVault','price','liquidity','volume','transactions','buys','sells'].forEach(k=>reading(k,null));text('coverage-note','The existing source is not reachable. No current counts are inferred.');text('market-state','Current market readings are unavailable. Use the independent verification links below.');}}
+   }catch(error){text('snapshot-status',lastSuccess?'REFRESH FAILED / KEEPING LAST SNAPSHOT':'EXISTING SOURCE UNAVAILABLE');if(!lastSuccess){['positive','independent','project','pool','founder','other','landingVault','solVault'].forEach(k=>reading(k,null));text('coverage-note','The existing source is not reachable. No current counts are inferred.');}}
    finally{loading=false;button.disabled=false;}
   }
   $('#refresh-transparency').addEventListener('click',load);load();setInterval(()=>{if(!document.hidden)load();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});

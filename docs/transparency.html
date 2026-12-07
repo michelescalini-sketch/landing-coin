@@ -325,46 +325,14 @@ liquidity will still be there later.</p>
 </div></div>
 
 </div>
-</section><section class="sec">
+</section><section class="sec" id="market">
 <div class="page-wrap">
-<div class="sec-head"><span class="sec-num">06 / Third party</span><h2>What the market source says.</h2></div>
-<div class="console rise">
-<div class="console-bar">
-<span class="pip" aria-hidden="true"></span><span>Third-party market source</span><span class="bsep cbar-sep" aria-hidden="true"></span><span id="market-source" role="status">Waiting for the market source</span>
+<div class="sec-head"><span class="sec-num">06 / Third party</span><h2>LANDING / SOL pool.</h2></div>
+<div class="orca-pool">
+<p>View pool details and market data on Orca.</p>
+<a class="btn btn-go" id="orca-pool-link" href="https://www.orca.so/pools/GyCQYByuUEMEWErDX6xFSpKC3stsfXJRDsFy4fQb1prq" target="_blank" rel="noopener noreferrer">View LANDING on Orca <span aria-hidden="true">↗</span></a>
 </div>
-<div class="channel" data-state="awaiting">
-<span class="channel-label">Price / USD</span>
-<svg class="trace" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/><path class="pulse" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/></svg>
-<span class="channel-value" data-reading="price">Awaiting source</span>
-<span class="channel-note">Last traded price reported by the market source</span>
-</div><div class="channel" data-state="awaiting">
-<span class="channel-label">Liquidity / USD</span>
-<svg class="trace" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/><path class="pulse" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/></svg>
-<span class="channel-value" data-reading="liquidity">Awaiting source</span>
-<span class="channel-note">Pool depth in dollar terms</span>
-</div><div class="channel" data-state="awaiting">
-<span class="channel-label">24h volume / USD</span>
-<svg class="trace" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/><path class="pulse" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/></svg>
-<span class="channel-value" data-reading="volume">Awaiting source</span>
-<span class="channel-note">Traded value over the rolling day</span>
-</div><div class="channel" data-state="awaiting">
-<span class="channel-label">24h transactions</span>
-<svg class="trace" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/><path class="pulse" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/></svg>
-<span class="channel-value" data-reading="transactions">Awaiting source</span>
-<span class="channel-note">Swap count over the rolling day</span>
-</div><div class="channel" data-state="awaiting">
-<span class="channel-label">24h buys</span>
-<svg class="trace" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/><path class="pulse" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/></svg>
-<span class="channel-value" data-reading="buys">Awaiting source</span>
-<span class="channel-note">Buy-side swaps</span>
-</div><div class="channel" data-state="awaiting">
-<span class="channel-label">24h sells</span>
-<svg class="trace" viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/><path class="pulse" d="M0 13 C 20 3, 40 23, 60 13 S 100 3, 120 13 S 160 23, 180 13 S 220 3, 240 13"/></svg>
-<span class="channel-value" data-reading="sells">Awaiting source</span>
-<span class="channel-note">Sell-side swaps</span>
-</div>
-</div>
-<p class="sec-note" id="market-state">A flat trace means the market source is not answering, not that the figure is zero. Market data comes from a different provider than the owner readings above, so one can fail while the other works.</p>
+
 </div>
 </section><section class="sec">
 <div class="page-wrap">

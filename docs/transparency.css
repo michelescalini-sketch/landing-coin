@@ -387,3 +387,20 @@
   .gauge-dial { animation: none; --sweep: var(--to, 300deg); }
   .odo { animation: none; --count: var(--to-count, 0); }
 }
+.orca-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.orca-pool p { margin: 0; color: var(--text-2); }
+
+@media (max-width: 760px) {
+  .orca-pool { padding: var(--space-4); }
+}

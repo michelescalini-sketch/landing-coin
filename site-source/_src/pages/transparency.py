@@ -62,14 +62,15 @@ POOL = [
     ('Pool vault / SOL',     'SOL side of the pool',   'solVault'),
 ]
 
-MARKET = [
-    ('Price / USD',      'Last traded price reported by the market source', 'price'),
-    ('Liquidity / USD',  'Pool depth in dollar terms',                      'liquidity'),
-    ('24h volume / USD', 'Traded value over the rolling day',               'volume'),
-    ('24h transactions', 'Swap count over the rolling day',                 'transactions'),
-    ('24h buys',         'Buy-side swaps',                                  'buys'),
-    ('24h sells',        'Sell-side swaps',                                 'sells'),
-]
+ORCA_POOL = ('https://www.orca.so/pools/'
+             'GyCQYByuUEMEWErDX6xFSpKC3stsfXJRDsFy4fQb1prq')
+
+
+def _market_link():
+    return f'''<div class="orca-pool">
+<p>View pool details and market data on Orca.</p>
+<a class="btn btn-go" id="orca-pool-link" href="{ORCA_POOL}" target="_blank" rel="noopener noreferrer">View LANDING on Orca <span aria-hidden="true">↗</span></a>
+</div>'''
 
 # ------------------------------------------------------------- helpers ------
 
@@ -283,17 +284,8 @@ TRANSPARENCY = {
         band('05', 'Unlocked', 'Liquidity, stated plainly.',
              body=_liquidity()),
 
-        band('06', 'Third party', 'What the market source says.',
-             body=_console(
-                 'Third-party market source',
-                 [_channel(l, n, k) for l, n, k in MARKET],
-                 status='Waiting for the market source',
-                 status_id='market-source'),
-             note_id='market-state',
-             note='A flat trace means the market source is not answering, '
-                  'not that the figure is zero. Market data comes from a '
-                  'different provider than the owner readings above, so one '
-                  'can fail while the other works.'),
+        band('06', 'Third party', 'LANDING / SOL pool.',
+             body=_market_link(), anchor='market'),
 
         band('07', 'Check it', "Don't take our word for it.",
              lede='Configuration is separate from live readings. Coverage '
